@@ -22,8 +22,8 @@ h1{font-weight:700;font-size:36px;line-height:1.05;margin:6px 0 10px}
 h2{font-family:"Work Sans",sans-serif;font-weight:300;font-size:30px;line-height:1.15;margin:4px 0 8px}
 p{margin:8px 0}
 .small{font-size:15px}
-.frame{font-size:16px;margin:2px 0 8px}
-.frame b{font-weight:500}
+.desc{font-size:20px;line-height:1.35;margin:0 0 10px}
+.was{margin:18px 0 0;font-size:16px}.was .kicker{display:block;margin-bottom:2px}.was b{font-weight:500}
 .tag{display:inline-block;border:1px solid var(--sand);border-radius:999px;padding:2px 11px;font-size:14px;font-weight:400;margin:2px 4px 2px 0;background:var(--card)}
 .tag.warn{border-color:var(--rust);color:var(--rust)}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -18px;padding:0 18px 6px;-webkit-overflow-scrolling:touch}
@@ -93,19 +93,19 @@ textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
 var SECTIONS = [["Bar snacks","On the house."],["Starters",""],["Soups",""],["From the grill",""],["Sides",""],["Mains",""],["O KOKO signatures","Served in whole coconuts, lids on. The server opens them at the table."],["Desserts",""]];
 var STATUS = [["keep","Keep"],["change","Change"],["drop","Drop"]];
 var DISHES = [
- {k:"porkcrisps", s:"Bar snacks", n:"Pork crisps", ph:[], frame:"Coconut vinegar, chili."},
- {k:"peanuts", s:"Bar snacks", n:"Chili-garlic peanuts", ph:[], frame:""},
- {k:"pandesal", s:"Bar snacks", n:"Pandesal with coconut butter", ph:[], frame:"",
-  flags:["Added on 8 Dec, not on the menu frame","Chef described the coconut butter only"],
+ {k:"porkcrisps", s:"Bar snacks", n:"Pork crisps", nn:"Pork crackling", d:"Coconut vinegar and chili for dipping. On the house.", ph:[], frame:"Coconut vinegar, chili."},
+ {k:"peanuts", s:"Bar snacks", n:"Chili-garlic peanuts", nn:"Chili garlic peanuts", d:"On the house.", ph:[], frame:""},
+ {k:"pandesal", s:"Bar snacks", n:"Pandesal with coconut butter", nn:"Pandesal, coconut butter", d:"Coconut butter, blended in house. Salt, pepper, garlic. On the house.", ph:[], frame:"",
+  extra:"Added on 8 Dec. Not on the menu frame.", flags:["Chef described the coconut butter only"],
   coco:"Coconut shavings, blended into the butter.",
   chef:[["Coconut butter","s",["Blend coconut shavings at high speed until they turn into a cream.","Season with a little salt, pepper and garlic."]]]},
 
- {k:"oysters", s:"Starters", n:"Kangkong Rockefeller oysters", dates:"4 Dec · 8 Dec",
+ {k:"oysters", s:"Starters", n:"Kangkong Rockefeller oysters", nn:"Coconut Rockefeller oysters", d:"Grilled on the half shell. Kangkong, garlic, coconut cream. Breadcrumbs.", dates:"4 Dec · 8 Dec",
   ph:[["oysters-1","8 Dec"]],
   frame:"Steamed with coconut cream and kangkong. Served on coconut wood chips.",
   coco:"Coconut cream in the kangkong topping.",
   chef:[["How it is made","s",["Clean the oysters and open them on the half shell.","Sauté parsley, spring onion and kangkong with garlic and shallots. Add a little butter and coconut cream and cook until thick.","Spoon the mix onto the oysters, grill them and top with breadcrumbs.","While they grill, add a little butter at a time so they do not dry out."]]]},
- {k:"salpicao", s:"Starters", n:"Salpicao skewers", dates:"26 Nov · 8 Dec",
+ {k:"salpicao", s:"Starters", n:"Salpicao skewers", nn:"Beef salpicao skewers", d:"Tenderloin, garlic, dark glaze. Sweet potato and coconut mash.", dates:"26 Nov · 8 Dec",
   ph:[["salpicao-1","26 Nov"],["salpicao-2","26 Nov"],["salpicao-3","26 Nov"],["salpicao-4","8 Dec"]],
   frame:"Camote mash, coconut crisps, salpicao sauce reduction. Kangkong for colour.",
   coco:"Coconut cream in the sweet potato mash, coconut shavings on top.",
@@ -114,14 +114,14 @@ var DISHES = [
         ["Sweet potato mash","s",["Boil the sweet potato until tender, then blend it.","Add coconut cream and salt while blending, until smooth and thick.","Cook it again in a pan on medium heat with butter until it has the right consistency."]],
         ["Sauce","t","The same marinade, reduced until thick. Used as topping."],
         ["Garnish","i",["fried garlic","finely julienned chilies","coconut shavings"]]]},
- {k:"kinilaw", s:"Starters", n:"Kinilaw", dates:"4 Dec",
+ {k:"kinilaw", s:"Starters", n:"Kinilaw", nn:"Tuna kinilaw", d:"Tuna, sliced thin, in coconut vinegar. Coconut-lime dip. Pomelo, radish, kaffir lime.", dates:"4 Dec",
   ph:[["kinilaw-1","4 Dec"]],
   frame:"Coconut vinegar, tuba, smoked green chili oil, cress. Camote chips or rice crisps.",
   coco:"Coconut vinegar on the tuna. Coconut cream and coconut vinegar in the dip.",
   chef:[["Fish","t","Tuna in very thin slices, marinated in coconut vinegar and salt for at least 5 minutes."],
         ["Dipping sauce in the centre","i",["coconut cream","lime juice","coconut vinegar","chopped parsley","spring onion","grated ginger","grated galangal","chopped chilies"]],
         ["Garnish","i",["cherry tomatoes","pomelo","shallots","spring onion","red radish","kaffir lime","cilantro oil"]]]},
- {k:"friedprawns", s:"Starters", n:"Fried shrimp", dates:"28 Nov · 4 Dec · 8 Dec",
+ {k:"friedprawns", s:"Starters", n:"Fried shrimp", nn:"Crispy prawns", d:"Paprika batter. Garlic-lemon mayo. Coconut chips.", dates:"28 Nov · 4 Dec · 8 Dec",
   ph:[["friedprawns-1","28 Nov"],["friedprawns-2","28 Nov"],["friedprawns-3","8 Dec"],["friedprawns-4","8 Dec"]],
   frame:"Coconut crisps, homemade calamansi mayo.",
   coco:"Coconut chips as garnish only.",
@@ -129,15 +129,15 @@ var DISHES = [
         ["Batter","i",["flour","baking soda","cornstarch","smoked paprika","onion powder","garlic powder","salt and pepper","one egg","cold water, added slowly"]],
         ["Sauce","i",["Kewpie mayo","garlic","lemon juice","lemon zest","a little salt"]],
         ["Garnish","i",["lemon wedges","coconut chips","cilantro","lemon zest over the plate"]]]},
- {k:"wings", s:"Starters", n:"Grilled chicken wings", dates:"8 Dec",
+ {k:"wings", s:"Starters", n:"Grilled chicken wings", nn:"Green curry wings", d:"Green curry and coconut cream marinade. Grilled. Curry sauce.", dates:"8 Dec",
   ph:[["wings-1","8 Dec"]], frame:"",
-  flags:["Added in R&D, not on the menu frame"],
+  extra:"Added in R&D. Not on the menu frame.",
   coco:"Coconut cream in the marinade and in the sauce.",
   chef:[["Wings","s",["Marinate the wings in the homemade green curry paste, thinned with coconut cream and a little water.","Coat them fully and let them rest.","Grill."]],
         ["Sauce","t","The same curry paste with more coconut cream, cooked in a pan. Palm sugar and fish sauce to taste."],
         ["Garnish","i",["fried shallots","finely julienned chilies","cilantro","spring onion"]]]},
 
- {k:"soup", s:"Soups", n:"Coconut-lime fish soup", dates:"28 Nov",
+ {k:"soup", s:"Soups", n:"Coconut-lime fish soup", nn:"Coconut lime fish soup", d:"Coconut broth, kaffir lime, lemongrass. Seared fish. Calamansi.", dates:"28 Nov",
   ph:[["soup-1","28 Nov"],["soup-2","28 Nov"]],
   frame:"Cilantro.",
   coco:"Coconut cream in the broth.",
@@ -145,99 +145,99 @@ var DISHES = [
         ["Soup","s",["Boil the stock for at least 2 hours, then strain it until only liquid is left.","Simmer again and season with fish sauce and palm sugar.","Add the coconut cream slowly on very low heat so it does not split.","Add chilies, spring onion, kaffir lime and lemongrass, then bring to a boil."]],
         ["Fish","t","Cut into large cubes, pan-seared on all sides, added to the broth just before plating."],
         ["Garnish","i",["finely julienned chilies","fried garlic","calamansi slices","cilantro oil"]]]},
- {k:"tofusoup", s:"Soups", n:"Coconut-lime tofu soup", ph:[], frame:"Cilantro."},
+ {k:"tofusoup", s:"Soups", n:"Coconut-lime tofu soup", nn:"Coconut lime tofu soup", d:"Cilantro.", ph:[], frame:"Cilantro."},
 
- {k:"grilledprawns", s:"From the grill", n:"Grilled prawns",
+ {k:"grilledprawns", s:"From the grill", n:"Grilled prawns", nn:"Grilled tiger prawns", d:"Butterflied. Basted with cilantro oil and butter. Green herb sauce. Roasted coconut.",
   ph:[["grilledprawns-1",""]], frame:"",
   coco:"Roasted coconut shavings as garnish only.",
   chef:[["Prawns","s",["Clean and butterfly large tiger prawns.","Grill them, basting with cilantro oil and butter so they do not dry out."]],
         ["Seafood sauce, blended until fine","i",["Thai basil","cilantro","spring onion","palm sugar","fish sauce, thinned with water","salt","black pepper","chilies","garlic","shallots","ginger","galangal"]],
         ["Garnish","i",["fried garlic","lemon zest","roasted coconut shavings","more butter on top"]]]},
- {k:"lobster", s:"From the grill", n:"Grilled lobster", ph:[], frame:""},
+ {k:"lobster", s:"From the grill", n:"Grilled lobster", nn:"Grilled lobster", d:"", ph:[], frame:""},
 
- {k:"kangkongchips", s:"Sides", n:"Kangkong chips", ph:[], frame:""},
- {k:"edamame", s:"Sides", n:"Edamame", ph:[], frame:""},
- {k:"coconutrice", s:"Sides", n:"Coconut rice", ph:[], frame:""},
- {k:"steamedrice", s:"Sides", n:"Steamed rice", ph:[], frame:""},
- {k:"papayasalad", s:"Sides", n:"Green papaya salad",
+ {k:"kangkongchips", s:"Sides", n:"Kangkong chips", nn:"Kangkong crisps", d:"", ph:[], frame:""},
+ {k:"edamame", s:"Sides", n:"Edamame", nn:"Edamame", d:"", ph:[], frame:""},
+ {k:"coconutrice", s:"Sides", n:"Coconut rice", nn:"Coconut rice", d:"The one side that shows up on every table.", ph:[], frame:""},
+ {k:"steamedrice", s:"Sides", n:"Steamed rice", nn:"Steamed rice", d:"", ph:[], frame:""},
+ {k:"papayasalad", s:"Sides", n:"Green papaya salad", nn:"Green papaya and coconut salad", d:"Green papaya, coconut spaghetti, pomelo, peanuts. Nam jim. Mint and Thai basil.",
   ph:[["papayasalad-1",""],["papayasalad-2",""]],
   frame:"Leafy greens, watermelon, coconut spaghetti, mint, chili.",
   coco:"Coconut spaghetti in the salad.",
   chef:[["Salad","i",["julienned green papaya","coconut spaghetti","cilantro","Thai basil","mint","nam jim sauce, to taste"]],
         ["Mixed in","i",["fried shallots","chopped peanuts","rice crisps","pomelo","bean sprouts","cherry tomato"]]]},
 
- {k:"shortribs", s:"Mains", n:"Coconut beef short ribs", as:"Pork ribs", dates:"4 Dec",
-  ph:[["ribs-1","4 Dec, cooked with pork"]],
+ {k:"shortribs", s:"Mains", n:"Coconut beef short ribs", nn:"Coconut pork ribs", d:"Boiled tender with star anise and cardamom. Coconut marinade. Grilled. Corn, broccoli, carrots.", dates:"4 Dec",
+  ph:[["ribs-1","4 Dec"]],
   frame:"Brined overnight in coconut water, then grilled. Cilantro, dark sauce, coconut cream reduction.",
-  flags:["Marked Drop in the review with Chef on 9 Dec"],
+  flags:["Changed from beef short ribs to pork ribs"],
   coco:"Coconut milk in the marinade, coconut cream in the sauce.",
   chef:[["Ribs","s",["Boil pork ribs for at least 2 hours with water, black pepper, bay leaves, star anise, cardamom, cloves and salt, until tender.","Marinate them.","Grill."]],
         ["Marinade","i",["coconut milk","oyster sauce","Worcestershire sauce","a little palm sugar","unrefined brown sugar","tomato sauce"]],
         ["Sauce","t","The same marinade with more coconut cream, reduced."],
         ["Sides","t","Grilled corn. Broccoli and carrots, steamed, then quickly sautéed in butter with salt and pepper."]]},
- {k:"tenderloin", s:"Mains", n:"Sliced Brazilian tenderloin · 200 g",
+ {k:"tenderloin", s:"Mains", n:"Sliced Brazilian tenderloin · 200 g", nn:"Charcoal tenderloin · 200 g", d:"Brazilian tenderloin. Charcoal. Sliced. Coconut pepper sauce and nam jim.",
   ph:[["tenderloin-1",""]],
   frame:"Crispy coconut-and-potato nest, salsa, cilantro, sauce reduction.",
   coco:"Coconut cream in the black pepper sauce, in place of normal cream.",
   chef:[["Beef","s",["Season with salt and pepper on all sides.","Grill over charcoal to the doneness the guest wants.","Slice and plate."]],
         ["Black pepper sauce","i",["garlic and shallots, sautéed in butter","a little oyster sauce","soy sauce","coconut cream","salt","a lot of cracked black pepper"]],
         ["Nam jim sauce, tamarind base","i",["galangal","kaffir lime","shallots","garlic","ginger","lemongrass","cilantro","Thai basil","roasted rice powder","palm sugar","fish sauce"]]]},
- {k:"steamedprawns", s:"Mains", n:"Bamboo-steamed shrimp", dates:"8 Dec",
+ {k:"steamedprawns", s:"Mains", n:"Bamboo-steamed shrimp", nn:"Bamboo prawns", d:"Steamed with lemongrass and ginger. Coconut milk sauce. Chili oil.", dates:"8 Dec",
   ph:[["steamedprawns-1","8 Dec"]],
   frame:"Lemongrass, coconut cream. The server pours it from the bamboo onto a wooden plate.",
   coco:"Coconut milk in the sauce.",
   chef:[["Prawns","s",["Clean the prawns and remove head and shell.","Steam them with water, lemongrass, ginger and spring onion."]],
         ["Sauce","s",["Sauté garlic, shallots, spring onion, ginger and lemongrass until soft.","Add coconut milk and season with fish sauce and palm sugar.","Add broth."]],
         ["Garnish","i",["cilantro oil","chili oil","coriander"]]]},
- {k:"snapper", s:"Mains", n:"Grilled snapper", dates:"26 Nov",
+ {k:"snapper", s:"Mains", n:"Grilled snapper", nn:"Grilled red snapper", d:"Butterflied, most bones out. Pinakurat. Palapa: ginger, chili, dried shrimp.", dates:"26 Nov",
   ph:[["snapper-1","26 Nov"]],
   frame:"House sauce.",
   coco:"Chef named no coconut in this dish.",
   chef:[["Fish","t","Red snapper, butterflied, spine and most bones removed, then grilled."],
         ["Served with","i",["pinakurat sauce","palapa dip"]],
         ["Palapa dip","s",["Blend ginger, shallots, garlic, chilies and dried baby shrimps.","Add a little vinegar and season with salt.","Cook in a pan on medium heat."]]]},
- {k:"liempo", s:"Mains", n:"Bicol Express-style liempo · 300 g", ph:[],
+ {k:"liempo", s:"Mains", n:"Bicol Express-style liempo · 300 g", nn:"Bicol Express pork belly", d:"Pork belly, sous vide in coconut water. Skin crisped to order. Coconut milk, shrimp paste, string beans.", ph:[],
   frame:"Thick lengthwise cut of pork belly, sous vide overnight with coconut water and herbs. Skin pan-crisped to order. Cooking juices reduced with coconut cream for the sauce.",
   flags:["Plan only, not cooked yet","Frame says 300 g, Chef plans 150 to 200 g"],
   coco:"Coconut water in the brine, coconut milk in the sauce.",
   chef:[["Pork","s",["Take 150 to 200 g of pork belly.","Brine it in coconut water with bay leaves, star anise and cardamom, salt and pepper.","Vacuum-seal it and cook it sous vide at a controlled temperature for several hours.","To serve, sear the skin side in a pan with a little oil until crispy."]],
         ["Sauce","s",["Sauté garlic, shallots and shrimp paste.","Add coconut milk and season with black pepper, palm sugar and fish sauce.","Add cut string beans."]]]},
- {k:"ribeye", s:"Mains", n:"US ribeye", ph:[], frame:"Finished with coconut salt by the server."},
+ {k:"ribeye", s:"Mains", n:"US ribeye", nn:"US ribeye", d:"Coconut salt, at the table.", ph:[], frame:"Finished with coconut salt by the server."},
 
- {k:"kingprawns", s:"O KOKO signatures", n:"Lemongrass king prawns", dates:"26 Nov",
+ {k:"kingprawns", s:"O KOKO signatures", n:"Lemongrass king prawns", nn:"Lemongrass king prawns", d:"Cooked in coconut water, lemongrass, ginger. Mint, coriander, fried shallots.", dates:"26 Nov",
   ph:[["kingprawns-1","26 Nov"]], frame:"",
   coco:"Coconut water in the broth.",
   chef:[["How it is made","s",["Clean the king prawns and remove the shell.","Sauté lemongrass, ginger, shallots and garlic on medium heat.","Add coconut water and chicken broth, season with fish sauce and reduce.","Cook the prawns in it."]],
         ["Garnish","i",["fried onion","leeks","mint","coriander","fried shallots"]]]},
- {k:"coconutcurry", s:"O KOKO signatures", n:"Chicken curry", dates:"28 Nov",
+ {k:"coconutcurry", s:"O KOKO signatures", n:"Chicken curry", nn:"Chicken coconut curry", d:"House curry paste with roasted coconut. Chicken thigh, eggplant, mushroom, lychee.", dates:"28 Nov",
   ph:[["coconutcurry-1","28 Nov"],["coconutcurry-2","28 Nov"]], frame:"",
   coco:"Roasted coconut shavings in the curry paste, coconut cream in the curry.",
   chef:[["Homemade curry paste, blended","i",["galangal","shallots","spring onion","roasted coconut shavings","garlic","ginger","lemongrass","palm sugar","fish sauce"]],
         ["How it is made","s",["Pan-sear deboned chicken thigh until about 80% cooked.","Cook the curry paste in a pan on medium heat until done, then add coconut cream.","Add mushrooms, eggplant and lychee and cook.","Add the chicken and cook it through."]],
         ["Garnish","i",["julienned chilies","fried garlic","fried shallots","coriander"]]]},
- {k:"tofucurry", s:"O KOKO signatures", n:"Vegan tofu curry", ph:[], frame:""},
- {k:"prawncurry", s:"O KOKO signatures", n:"Prawn curry", dates:"4 Dec",
+ {k:"tofucurry", s:"O KOKO signatures", n:"Vegan tofu curry", nn:"Tofu coconut curry", d:"Vegan. In the coconut.", ph:[], frame:""},
+ {k:"prawncurry", s:"O KOKO signatures", n:"Prawn curry", nn:"Prawn coconut curry", d:"The house curry paste. Coconut cream, eggplant, lychee. Kaffir lime, chili oil.", dates:"4 Dec",
   ph:[["prawncurry-1","4 Dec"],["prawncurry-2","4 Dec"],["prawncurry-3","4 Dec"]], frame:"",
-  flags:["Added in R&D, not on the menu frame"],
+  extra:"Added in R&D. Not on the menu frame.",
   coco:"Coconut cream in the curry, roasted coconut shavings in the paste and on top.",
   chef:[["Curry paste","t","The same homemade paste as in the chicken curry."],
         ["How it is made","s",["Sauté the paste with a little oil on medium heat until cooked.","Add coconut cream and let it reduce.","Add eggplant and lychee.","Shortly before the sauce is ready, add the prawns and cook them through."]],
         ["Garnish","i",["chili oil","fine strips of kaffir lime leaf","cilantro","fried garlic","julienned chilies","roasted coconut shavings"]]]},
 
- {k:"chocmango", s:"Desserts", n:"Coconut-chocolate sticky rice", as:"Coconut sticky rice with mango", dates:"28 Nov",
+ {k:"chocmango", s:"Desserts", n:"Coconut-chocolate sticky rice", nn:"Mango sticky rice", d:"Coconut sticky rice. Fresh mango. A crisp banana-mango roll. Dark sugar and coconut milk syrup.", dates:"28 Nov",
   ph:[["chocmango-1","28 Nov"],["chocmango-2","28 Nov"],["chocmango-3","28 Nov"]], frame:"",
-  flags:["The frame name says chocolate, Chef's description has none"],
+  flags:["The frame said chocolate, Chef's dish has none"],
   coco:"Coconut and coconut cream in the rice, coconut milk in the syrup.",
   chef:[["Sticky rice","s",["Steam the sticky rice with water first, then add the coconut until it is cooked.","Mix in coconut cream and a little sugar.","Mould it into shape."]],
         ["On the plate","i",["sliced mango","banana and mango in lumpia wrapper, deep-fried, on top"]],
         ["Garnish","i",["rice crisps","mint leaf","unrefined sugar melted in coconut milk, drizzled over"]]]},
- {k:"stickyrice", s:"Desserts", n:"Bamboo sticky rice", dates:"26 Nov", ph:[], frame:"Coconut cream."},
- {k:"brulee", s:"Desserts", n:"Coconut brûlée", dates:"8 Dec",
+ {k:"stickyrice", s:"Desserts", n:"Bamboo sticky rice", nn:"Bamboo sticky rice", d:"Coconut cream.", dates:"26 Nov", ph:[], frame:"Coconut cream."},
+ {k:"brulee", s:"Desserts", n:"Coconut brûlée", nn:"Coconut brûlée", d:"Coconut cream custard. Torched sugar. Lime zest.", dates:"8 Dec",
   ph:[["brulee-1","8 Dec"]],
   frame:"Marked on the frame as an idea to discuss.",
   coco:"Coconut cream as the base of the custard.",
   chef:[["How it is made","s",["Whisk 6 egg yolks and 1 whole egg with white sugar (one batch).","Heat coconut cream with vanilla essence on low heat until it simmers, then pour it slowly into the eggs until fully mixed.","Bake at 350°F (about 175°C) for 30 minutes.","Chill for 2 to 3 hours.","To serve, put white sugar on top, melt it with a torch and add lime zest."]]]},
- {k:"bukocake", s:"Desserts", n:"Buko cake", ph:[], frame:"Coconut ice cream."}
+ {k:"bukocake", s:"Desserts", n:"Buko cake", nn:"Buko cake", d:"Coconut ice cream.", ph:[], frame:"Coconut ice cream."}
 ];
 var FILTERS = [["all","All"],["chef","With Chef's description"],["open","My feedback missing"]];
 
@@ -293,6 +293,7 @@ function startDb(){
 /* ---- pages ---- */
 var cur=null, filter="all";
 try{ filter=sessionStorage.getItem("okoko-rd-review-filter")||"all" }catch(e){}
+function nm(d){ return d.nn||d.n }
 function idx(k){ for(var i=0;i<DISHES.length;i++) if(DISHES[i].k===k) return i; return -1 }
 function shown(d){ return filter==="all" || (filter==="chef" && !!d.chef) || (filter==="open" && !has(d.k)) }
 function order(){ var o=[]; DISHES.forEach(function(d,i){ if(shown(d)) o.push(i) }); return o }
@@ -303,14 +304,14 @@ function route(){
   window.scrollTo(0,0); paintSave();
 }
 function navButtons(list){ var n=$("#nav"); n.replaceChildren(); list.forEach(function(b){ var x=el("button","btn"+(b[2]?" main":""),b[0]); x.type="button"; if(b[1]) x.addEventListener("click",b[1]); else x.disabled=true; n.appendChild(x) }) }
-function sub(d){ return d.chef ? (d.dates ? "Tasted "+d.dates : (d.flags&&d.flags[0].indexOf("Plan")===0 ? "Planned, not cooked yet" : "Described by Chef")) : "No description yet" }
+function sub(d){ return d.chef ? (d.dates ? "Tasted "+d.dates : (d.flags&&d.flags[0].indexOf("Plan")===0 ? "Planned, not cooked yet" : "Described by Chef")) : "No recipe yet" }
 
 function showList(){
   cur=null; var v=$("#view"); v.replaceChildren();
   var nChef=DISHES.filter(function(d){return d.chef}).length, nDone=DISHES.filter(function(d){return has(d.k)}).length;
   v.appendChild(el("div","kicker","R&D · 26 Nov to 8 Dec 2026"));
   v.appendChild(el("h1",null,"R&D Dishes"));
-  v.appendChild(el("p",null,DISHES.length+" dishes, in the order of the menu frame. "+nChef+" have Chef's description of how the dish is made, most with photos. Open a dish, read it, write your feedback and mark Keep, Change or Drop."));
+  v.appendChild(el("p",null,DISHES.length+" dishes, in the order of the menu frame. "+nChef+" have Chef's description of how the dish is made, most with photos. The dish names are suggestions. Open a dish, read it, write your feedback and mark Keep, Change or Drop."));
   v.appendChild(el("p","small","Your feedback: "+nDone+" of "+DISHES.length+" dishes."));
   var pr=el("div","prog"), bar=el("i"); bar.style.width=Math.round(100*nDone/DISHES.length)+"%"; pr.appendChild(bar); v.appendChild(pr);
   var fc=el("div","chips"); FILTERS.forEach(function(f){ var b=el("button",null,f[1]); b.type="button"; b.setAttribute("aria-pressed",String(filter===f[0]));
@@ -324,7 +325,7 @@ function showList(){
     rows.forEach(function(x){ var d=x[0];
       var r=el("button","row"); r.type="button";
       if(d.ph.length){ var im=el("img"); im.src="img/"+d.ph[0][0]+".jpg"; im.alt=""; im.loading="lazy"; r.appendChild(im) } else r.appendChild(el("span","ph"));
-      var t=el("span","t"); t.appendChild(el("b",null,d.n)); t.appendChild(el("span",null,sub(d))); r.appendChild(t);
+      var t=el("span","t"); t.appendChild(el("b",null,nm(d))); t.appendChild(el("span",null,sub(d))); r.appendChild(t);
       var a=local[d.k]||{}; r.appendChild(el("span","st "+(a.status||""), a.status ? a.status : ((a.fb||"").trim() ? "noted" : "")));
       r.addEventListener("click",function(){ go("dish-"+d.k) }); v.appendChild(r);
     });
@@ -348,7 +349,7 @@ function showList(){
 function exportText(){
   var out=["O KOKO R&D dishes, feedback",""];
   DISHES.forEach(function(d){ var a=local[d.k]||{}; if(!has(d.k)) return;
-    out.push(d.n+(a.status?" ["+a.status.toUpperCase()+"]":"")); out.push("  "+((a.fb||"").trim()||"-")); out.push("") });
+    out.push(nm(d)+(a.status?" ["+a.status.toUpperCase()+"]":"")); out.push("  "+((a.fb||"").trim()||"-")); out.push("") });
   if(out.length===2) out.push("No feedback yet.");
   return out.join("\n");
 }
@@ -357,16 +358,15 @@ function showDish(i){
   if(!shown(d)){ filter="all"; try{ sessionStorage.setItem("okoko-rd-review-filter","all") }catch(e){} }
   var o=order(), pos=o.indexOf(i);
   v.appendChild(el("div","kicker",d.s+" · "+(pos+1)+" of "+o.length));
-  v.appendChild(el("h2",null,d.n));
-  if(d.frame){ var fr=el("p","frame"); fr.appendChild(el("b",null,"Menu frame: ")); fr.appendChild(document.createTextNode(d.frame)); v.appendChild(fr) }
+  v.appendChild(el("h2",null,nm(d)));
+  if(d.d) v.appendChild(el("p","desc",d.d));
   var m=el("p");
   if(d.dates) m.appendChild(el("span","tag","Tasted "+d.dates));
-  if(d.as) m.appendChild(el("span","tag","Cooked as: "+d.as));
   (d.flags||[]).forEach(function(f){ m.appendChild(el("span","tag warn",f)) });
   if(m.childNodes.length) v.appendChild(m);
   if(d.ph.length){
     var g=el("div","gal"+(d.ph.length===1?" one":""));
-    d.ph.forEach(function(p){ var f=el("figure"), im=el("img"); im.src="img/"+p[0]+".jpg"; im.alt=d.n+(p[1]?", "+p[1]:""); im.loading="lazy"; im.addEventListener("click",function(){ var z=$("#zoom"); $("img",z).src=im.src; z.classList.add("on") }); f.appendChild(im); if(p[1]) f.appendChild(el("figcaption",null,p[1])); g.appendChild(f) });
+    d.ph.forEach(function(p){ var f=el("figure"), im=el("img"); im.src="img/"+p[0]+".jpg"; im.alt=nm(d)+(p[1]?", "+p[1]:""); im.loading="lazy"; im.addEventListener("click",function(){ var z=$("#zoom"); $("img",z).src=im.src; z.classList.add("on") }); f.appendChild(im); if(p[1]) f.appendChild(el("figcaption",null,p[1])); g.appendChild(f) });
     v.appendChild(g);
   }
   if(d.chef){
@@ -379,8 +379,12 @@ function showDish(i){
     v.appendChild(c);
     if(d.coco){ var cc=el("div","coco"); cc.appendChild(el("span","kicker","Coconut")); cc.appendChild(el("div",null,d.coco)); v.appendChild(cc) }
   } else {
-    v.appendChild(el("div","none", d.dates ? "Tasted on "+d.dates+", but no description from Chef and no photo yet." : "No description from Chef yet. Not cooked in the tasting rounds."));
+    v.appendChild(el("div","none", d.dates ? "Tasted on "+d.dates+", but no recipe from Chef and no photo yet." : "No recipe from Chef yet. Not cooked in the tasting rounds."));
   }
+  var was=el("div","was"); was.appendChild(el("span","kicker","Menu frame · 25 Nov"));
+  if(d.extra) was.appendChild(el("div",null,d.extra));
+  else { var wl=el("div"); wl.appendChild(el("b",null,d.n+(d.frame?". ":""))); if(d.frame) wl.appendChild(document.createTextNode(d.frame)); was.appendChild(wl) }
+  v.appendChild(was);
   var a=ans(d.k), fb=el("div","fb");
   var l=el("label",null,"Your feedback"); l.htmlFor="f-fb"; fb.appendChild(l);
   fb.appendChild(el("p","small", d.chef ? "Taste, look, portion, coconut, price point. What should change?" : "Keep it on the menu? Any idea for it?"));
