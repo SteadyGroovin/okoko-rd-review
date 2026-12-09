@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>O KOKO R&D Dishes: Review</title>
+<meta name="claude:search" content="A dish-by-dish review page for a restaurant's menu development. Every dish on the rough menu frame has its page, in the frame's order: photos from the tasting rounds, the chef's description of how the dish is made, where the coconut is, and one box for feedback with a keep, change or drop mark. Ivory page with amber accents, one dish per page with Back and Next. Also called a tasting review or menu feedback sheet.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;700&family=Work+Sans:wght@300;500&display=swap">
+<style>
+:root{--page:#FBF7EF;--card:#FFFDF9;--sand:#E8DCC8;--ink:#382C23;--amber:#BD6C24;--rust:#9C4A24;--olive:#606B37;--cream:#EAE6D8}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"League Spartan",system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:16px 18px 120px}
+header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+header.top .ic{height:32px}header.top .lg{height:28px}
+.kicker{font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{font-weight:700;font-size:36px;line-height:1.05;margin:6px 0 10px}
+h2{font-family:"Work Sans",sans-serif;font-weight:300;font-size:30px;line-height:1.15;margin:4px 0 8px}
+p{margin:8px 0}
+.small{font-size:15px}
+.frame{font-size:16px;margin:2px 0 8px}
+.frame b{font-weight:500}
+.tag{display:inline-block;border:1px solid var(--sand);border-radius:999px;padding:2px 11px;font-size:14px;font-weight:400;margin:2px 4px 2px 0;background:var(--card)}
+.tag.warn{border-color:var(--rust);color:var(--rust)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -18px;padding:0 18px 6px;-webkit-overflow-scrolling:touch}
+.gal figure{flex:0 0 78%;max-width:400px;min-width:0;margin:0;scroll-snap-align:center}
+.gal.one figure{flex-basis:100%;max-width:480px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--sand);display:block;cursor:zoom-in;background:var(--sand)}
+.gal figcaption{font-size:14px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--sand);border-radius:14px;padding:16px 18px;margin:16px 0}
+.card>.kicker{display:block;margin-bottom:10px}
+.part{margin:0 0 14px}.part:last-child{margin-bottom:0}
+.part h3{font-size:16px;font-weight:500;margin:0 0 4px}
+.part ol{margin:0;padding-left:22px}.part li{margin:3px 0}
+.part p{margin:0}
+.ings{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ings span{background:var(--sand);border-radius:8px;padding:2px 9px;font-size:16px;font-weight:400}
+.coco{border-left:4px solid var(--olive);padding:2px 0 2px 12px;margin:16px 0}
+.coco .kicker{color:var(--olive);display:block}
+.none{border:1px dashed var(--sand);border-radius:14px;padding:16px 18px;margin:16px 0}
+.fb{margin-top:26px;padding-top:18px;border-top:2px solid var(--ink)}
+.fb label{display:block;font-weight:700;font-size:22px;margin:0 0 2px}
+.fb .small{margin:0 0 10px}
+textarea{width:100%;min-height:120px;border:1px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:12px 14px;resize:vertical}
+textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips button{font:inherit;font-weight:400;border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 20px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--cream)}
+.chips.verdict button{flex:1;border-color:var(--ink);border-radius:12px;padding:12px 8px;font-weight:500}
+.chips.verdict button[data-s="keep"][aria-pressed="true"]{background:var(--olive);border-color:var(--olive)}
+.chips.verdict button[data-s="drop"][aria-pressed="true"]{background:var(--rust);border-color:var(--rust)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.acts .btn{flex:1;min-width:150px}
+.prog{height:8px;background:var(--sand);border-radius:999px;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--sand);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:500;border-radius:12px;padding:13px 18px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--ink);color:var(--page);flex:1}
+.btn:disabled{border-color:var(--sand);color:var(--sand);background:var(--card);cursor:default}
+#save{font-size:14px;margin:0 auto 6px;max-width:720px}
+#save.err{color:var(--rust);font-weight:500}
+.sec{margin:24px 0 6px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--sand);border-radius:14px;padding:8px 14px 8px 8px;margin:8px 0;cursor:pointer}
+.row img,.row .ph{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:0 0 58px;background:var(--sand)}
+.row .t{flex:1;min-width:0}.row .t b{font-weight:500;display:block}.row .t span{font-size:14px;display:block}
+.row .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.st.keep{color:var(--olive)}.st.change{color:var(--amber)}.st.drop{color:var(--rust)}
+#zoom{position:fixed;inset:0;background:var(--ink);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
+[hidden]{display:none!important}
+@media(min-width:700px){.gal figure{flex-basis:44%}h1{font-size:44px}h2{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="ic" src="img/okoko-icon-amber.svg" alt="">
+    <img class="lg" src="img/okoko-primary-day.svg" alt="O KOKO">
+  </header>
+  <main id="view"></main>
+</div>
+<div class="bar"><p id="save"></p><div class="in" id="nav"></div></div>
+<div id="zoom"><img alt=""></div>
+
+<script>
+(function(){
+"use strict";
+/* chef: [label, kind, content]  kind "s" = numbered steps, "i" = ingredient list, "t" = one line */
+var SECTIONS = [["Bar snacks","On the house."],["Starters",""],["Soups",""],["From the grill",""],["Sides",""],["Mains",""],["O KOKO signatures","Served in whole coconuts, lids on. The server opens them at the table."],["Desserts",""]];
+var STATUS = [["keep","Keep"],["change","Change"],["drop","Drop"]];
+var DISHES = [
+ {k:"porkcrisps", s:"Bar snacks", n:"Pork crisps", ph:[], frame:"Coconut vinegar, chili."},
+ {k:"peanuts", s:"Bar snacks", n:"Chili-garlic peanuts", ph:[], frame:""},
+ {k:"pandesal", s:"Bar snacks", n:"Pandesal with coconut butter", ph:[], frame:"",
+  flags:["Added on 8 Dec, not on the menu frame","Chef described the coconut butter only"],
+  coco:"Coconut shavings, blended into the butter.",
+  chef:[["Coconut butter","s",["Blend coconut shavings at high speed until they turn into a cream.","Season with a little salt, pepper and garlic."]]]},
+
+ {k:"oysters", s:"Starters", n:"Kangkong Rockefeller oysters", dates:"4 Dec · 8 Dec",
+  ph:[["oysters-1","8 Dec"]],
+  frame:"Steamed with coconut cream and kangkong. Served on coconut wood chips.",
+  coco:"Coconut cream in the kangkong topping.",
+  chef:[["How it is made","s",["Clean the oysters and open them on the half shell.","Sauté parsley, spring onion and kangkong with garlic and shallots. Add a little butter and coconut cream and cook until thick.","Spoon the mix onto the oysters, grill them and top with breadcrumbs.","While they grill, add a little butter at a time so they do not dry out."]]]},
+ {k:"salpicao", s:"Starters", n:"Salpicao skewers", dates:"26 Nov · 8 Dec",
+  ph:[["salpicao-1","26 Nov"],["salpicao-2","26 Nov"],["salpicao-3","26 Nov"],["salpicao-4","8 Dec"]],
+  frame:"Camote mash, coconut crisps, salpicao sauce reduction. Kangkong for colour.",
+  coco:"Coconut cream in the sweet potato mash, coconut shavings on top.",
+  chef:[["Beef","t","Tenderloin on skewers, marinated for at least 30 minutes."],
+        ["Marinade","i",["oyster sauce","Worcestershire sauce","soy sauce","chopped garlic","palm sugar","a little unrefined brown sugar"]],
+        ["Sweet potato mash","s",["Boil the sweet potato until tender, then blend it.","Add coconut cream and salt while blending, until smooth and thick.","Cook it again in a pan on medium heat with butter until it has the right consistency."]],
+        ["Sauce","t","The same marinade, reduced until thick. Used as topping."],
+        ["Garnish","i",["fried garlic","finely julienned chilies","coconut shavings"]]]},
+ {k:"kinilaw", s:"Starters", n:"Kinilaw", dates:"4 Dec",
+  ph:[["kinilaw-1","4 Dec"]],
+  frame:"Coconut vinegar, tuba, smoked green chili oil, cress. Camote chips or rice crisps.",
+  coco:"Coconut vinegar on the tuna. Coconut cream and coconut vinegar in the dip.",
+  chef:[["Fish","t","Tuna in very thin slices, marinated in coconut vinegar and salt for at least 5 minutes."],
+        ["Dipping sauce in the centre","i",["coconut cream","lime juice","coconut vinegar","chopped parsley","spring onion","grated ginger","grated galangal","chopped chilies"]],
+        ["Garnish","i",["cherry tomatoes","pomelo","shallots","spring onion","red radish","kaffir lime","cilantro oil"]]]},
+ {k:"friedprawns", s:"Starters", n:"Fried shrimp", dates:"28 Nov · 4 Dec · 8 Dec",
+  ph:[["friedprawns-1","28 Nov"],["friedprawns-2","28 Nov"],["friedprawns-3","8 Dec"],["friedprawns-4","8 Dec"]],
+  frame:"Coconut crisps, homemade calamansi mayo.",
+  coco:"Coconut chips as garnish only.",
+  chef:[["Shrimp","s",["Clean and butterfly the shrimp.","Dip in the batter and let the extra batter drip off.","Pan-fry until golden brown."]],
+        ["Batter","i",["flour","baking soda","cornstarch","smoked paprika","onion powder","garlic powder","salt and pepper","one egg","cold water, added slowly"]],
+        ["Sauce","i",["Kewpie mayo","garlic","lemon juice","lemon zest","a little salt"]],
+        ["Garnish","i",["lemon wedges","coconut chips","cilantro","lemon zest over the plate"]]]},
+ {k:"wings", s:"Starters", n:"Grilled chicken wings", dates:"8 Dec",
+  ph:[["wings-1","8 Dec"]], frame:"",
+  flags:["Added in R&D, not on the menu frame"],
+  coco:"Coconut cream in the marinade and in the sauce.",
+  chef:[["Wings","s",["Marinate the wings in the homemade green curry paste, thinned with coconut cream and a little water.","Coat them fully and let them rest.","Grill."]],
+        ["Sauce","t","The same curry paste with more coconut cream, cooked in a pan. Palm sugar and fish sauce to taste."],
+        ["Garnish","i",["fried shallots","finely julienned chilies","cilantro","spring onion"]]]},
+
+ {k:"soup", s:"Soups", n:"Coconut-lime fish soup", dates:"28 Nov",
+  ph:[["soup-1","28 Nov"],["soup-2","28 Nov"]],
+  frame:"Cilantro.",
+  coco:"Coconut cream in the broth.",
+  chef:[["Stock","i",["carrots","celery","onions","chicken bones","fish head","galangal","garlic","kaffir lime"]],
+        ["Soup","s",["Boil the stock for at least 2 hours, then strain it until only liquid is left.","Simmer again and season with fish sauce and palm sugar.","Add the coconut cream slowly on very low heat so it does not split.","Add chilies, spring onion, kaffir lime and lemongrass, then bring to a boil."]],
+        ["Fish","t","Cut into large cubes, pan-seared on all sides, added to the broth just before plating."],
+        ["Garnish","i",["finely julienned chilies","fried garlic","calamansi slices","cilantro oil"]]]},
+ {k:"tofusoup", s:"Soups", n:"Coconut-lime tofu soup", ph:[], frame:"Cilantro."},
+
+ {k:"grilledprawns", s:"From the grill", n:"Grilled prawns",
+  ph:[["grilledprawns-1",""]], frame:"",
+  coco:"Roasted coconut shavings as garnish only.",
+  chef:[["Prawns","s",["Clean and butterfly large tiger prawns.","Grill them, basting with cilantro oil and butter so they do not dry out."]],
+        ["Seafood sauce, blended until fine","i",["Thai basil","cilantro","spring onion","palm sugar","fish sauce, thinned with water","salt","black pepper","chilies","garlic","shallots","ginger","galangal"]],
+        ["Garnish","i",["fried garlic","lemon zest","roasted coconut shavings","more butter on top"]]]},
+ {k:"lobster", s:"From the grill", n:"Grilled lobster", ph:[], frame:""},
+
+ {k:"kangkongchips", s:"Sides", n:"Kangkong chips", ph:[], frame:""},
+ {k:"edamame", s:"Sides", n:"Edamame", ph:[], frame:""},
+ {k:"coconutrice", s:"Sides", n:"Coconut rice", ph:[], frame:""},
+ {k:"steamedrice", s:"Sides", n:"Steamed rice", ph:[], frame:""},
+ {k:"papayasalad", s:"Sides", n:"Green papaya salad",
+  ph:[["papayasalad-1",""],["papayasalad-2",""]],
+  frame:"Leafy greens, watermelon, coconut spaghetti, mint, chili.",
+  coco:"Coconut spaghetti in the salad.",
+  chef:[["Salad","i",["julienned green papaya","coconut spaghetti","cilantro","Thai basil","mint","nam jim sauce, to taste"]],
+        ["Mixed in","i",["fried shallots","chopped peanuts","rice crisps","pomelo","bean sprouts","cherry tomato"]]]},
+
+ {k:"shortribs", s:"Mains", n:"Coconut beef short ribs", as:"Pork ribs", dates:"4 Dec",
+  ph:[["ribs-1","4 Dec, cooked with pork"]],
+  frame:"Brined overnight in coconut water, then grilled. Cilantro, dark sauce, coconut cream reduction.",
+  flags:["Marked Drop in the review with Chef on 9 Dec"],
+  coco:"Coconut milk in the marinade, coconut cream in the sauce.",
+  chef:[["Ribs","s",["Boil pork ribs for at least 2 hours with water, black pepper, bay leaves, star anise, cardamom, cloves and salt, until tender.","Marinate them.","Grill."]],
+        ["Marinade","i",["coconut milk","oyster sauce","Worcestershire sauce","a little palm sugar","unrefined brown sugar","tomato sauce"]],
+        ["Sauce","t","The same marinade with more coconut cream, reduced."],
+        ["Sides","t","Grilled corn. Broccoli and carrots, steamed, then quickly sautéed in butter with salt and pepper."]]},
+ {k:"tenderloin", s:"Mains", n:"Sliced Brazilian tenderloin · 200 g",
+  ph:[["tenderloin-1",""]],
+  frame:"Crispy coconut-and-potato nest, salsa, cilantro, sauce reduction.",
+  coco:"Coconut cream in the black pepper sauce, in place of normal cream.",
+  chef:[["Beef","s",["Season with salt and pepper on all sides.","Grill over charcoal to the doneness the guest wants.","Slice and plate."]],
+        ["Black pepper sauce","i",["garlic and shallots, sautéed in butter","a little oyster sauce","soy sauce","coconut cream","salt","a lot of cracked black pepper"]],
+        ["Nam jim sauce, tamarind base","i",["galangal","kaffir lime","shallots","garlic","ginger","lemongrass","cilantro","Thai basil","roasted rice powder","palm sugar","fish sauce"]]]},
+ {k:"steamedprawns", s:"Mains", n:"Bamboo-steamed shrimp", dates:"8 Dec",
+  ph:[["steamedprawns-1","8 Dec"]],
+  frame:"Lemongrass, coconut cream. The server pours it from the bamboo onto a wooden plate.",
+  coco:"Coconut milk in the sauce.",
+  chef:[["Prawns","s",["Clean the prawns and remove head and shell.","Steam them with water, lemongrass, ginger and spring onion."]],
+        ["Sauce","s",["Sauté garlic, shallots, spring onion, ginger and lemongrass until soft.","Add coconut milk and season with fish sauce and palm sugar.","Add broth."]],
+        ["Garnish","i",["cilantro oil","chili oil","coriander"]]]},
+ {k:"snapper", s:"Mains", n:"Grilled snapper", dates:"26 Nov",
+  ph:[["snapper-1","26 Nov"]],
+  frame:"House sauce.",
+  coco:"Chef named no coconut in this dish.",
+  chef:[["Fish","t","Red snapper, butterflied, spine and most bones removed, then grilled."],
+        ["Served with","i",["pinakurat sauce","palapa dip"]],
+        ["Palapa dip","s",["Blend ginger, shallots, garlic, chilies and dried baby shrimps.","Add a little vinegar and season with salt.","Cook in a pan on medium heat."]]]},
+ {k:"liempo", s:"Mains", n:"Bicol Express-style liempo · 300 g", ph:[],
+  frame:"Thick lengthwise cut of pork belly, sous vide overnight with coconut water and herbs. Skin pan-crisped to order. Cooking juices reduced with coconut cream for the sauce.",
+  flags:["Plan only, not cooked yet","Frame says 300 g, Chef plans 150 to 200 g"],
+  coco:"Coconut water in the brine, coconut milk in the sauce.",
+  chef:[["Pork","s",["Take 150 to 200 g of pork belly.","Brine it in coconut water with bay leaves, star anise and cardamom, salt and pepper.","Vacuum-seal it and cook it sous vide at a controlled temperature for several hours.","To serve, sear the skin side in a pan with a little oil until crispy."]],
+        ["Sauce","s",["Sauté garlic, shallots and shrimp paste.","Add coconut milk and season with black pepper, palm sugar and fish sauce.","Add cut string beans."]]]},
+ {k:"ribeye", s:"Mains", n:"US ribeye", ph:[], frame:"Finished with coconut salt by the server."},
+
+ {k:"kingprawns", s:"O KOKO signatures", n:"Lemongrass king prawns", dates:"26 Nov",
+  ph:[["kingprawns-1","26 Nov"]], frame:"",
+  coco:"Coconut water in the broth.",
+  chef:[["How it is made","s",["Clean the king prawns and remove the shell.","Sauté lemongrass, ginger, shallots and garlic on medium heat.","Add coconut water and chicken broth, season with fish sauce and reduce.","Cook the prawns in it."]],
+        ["Garnish","i",["fried onion","leeks","mint","coriander","fried shallots"]]]},
+ {k:"coconutcurry", s:"O KOKO signatures", n:"Chicken curry", dates:"28 Nov",
+  ph:[["coconutcurry-1","28 Nov"],["coconutcurry-2","28 Nov"]], frame:"",
+  coco:"Roasted coconut shavings in the curry paste, coconut cream in the curry.",
+  chef:[["Homemade curry paste, blended","i",["galangal","shallots","spring onion","roasted coconut shavings","garlic","ginger","lemongrass","palm sugar","fish sauce"]],
+        ["How it is made","s",["Pan-sear deboned chicken thigh until about 80% cooked.","Cook the curry paste in a pan on medium heat until done, then add coconut cream.","Add mushrooms, eggplant and lychee and cook.","Add the chicken and cook it through."]],
+        ["Garnish","i",["julienned chilies","fried garlic","fried shallots","coriander"]]]},
+ {k:"tofucurry", s:"O KOKO signatures", n:"Vegan tofu curry", ph:[], frame:""},
+ {k:"prawncurry", s:"O KOKO signatures", n:"Prawn curry", dates:"4 Dec",
+  ph:[["prawncurry-1","4 Dec"],["prawncurry-2","4 Dec"],["prawncurry-3","4 Dec"]], frame:"",
+  flags:["Added in R&D, not on the menu frame"],
+  coco:"Coconut cream in the curry, roasted coconut shavings in the paste and on top.",
+  chef:[["Curry paste","t","The same homemade paste as in the chicken curry."],
+        ["How it is made","s",["Sauté the paste with a little oil on medium heat until cooked.","Add coconut cream and let it reduce.","Add eggplant and lychee.","Shortly before the sauce is ready, add the prawns and cook them through."]],
+        ["Garnish","i",["chili oil","fine strips of kaffir lime leaf","cilantro","fried garlic","julienned chilies","roasted coconut shavings"]]]},
+
+ {k:"chocmango", s:"Desserts", n:"Coconut-chocolate sticky rice", as:"Coconut sticky rice with mango", dates:"28 Nov",
+  ph:[["chocmango-1","28 Nov"],["chocmango-2","28 Nov"],["chocmango-3","28 Nov"]], frame:"",
+  flags:["The frame name says chocolate, Chef's description has none"],
+  coco:"Coconut and coconut cream in the rice, coconut milk in the syrup.",
+  chef:[["Sticky rice","s",["Steam the sticky rice with water first, then add the coconut until it is cooked.","Mix in coconut cream and a little sugar.","Mould it into shape."]],
+        ["On the plate","i",["sliced mango","banana and mango in lumpia wrapper, deep-fried, on top"]],
+        ["Garnish","i",["rice crisps","mint leaf","unrefined sugar melted in coconut milk, drizzled over"]]]},
+ {k:"stickyrice", s:"Desserts", n:"Bamboo sticky rice", dates:"26 Nov", ph:[], frame:"Coconut cream."},
+ {k:"brulee", s:"Desserts", n:"Coconut brûlée", dates:"8 Dec",
+  ph:[["brulee-1","8 Dec"]],
+  frame:"Marked on the frame as an idea to discuss.",
+  coco:"Coconut cream as the base of the custard.",
+  chef:[["How it is made","s",["Whisk 6 egg yolks and 1 whole egg with white sugar (one batch).","Heat coconut cream with vanilla essence on low heat until it simmers, then pour it slowly into the eggs until fully mixed.","Bake at 350°F (about 175°C) for 30 minutes.","Chill for 2 to 3 hours.","To serve, put white sugar on top, melt it with a torch and add lime zest."]]]},
+ {k:"bukocake", s:"Desserts", n:"Buko cake", ph:[], frame:"Coconut ice cream."}
+];
+var FILTERS = [["all","All"],["chef","With Chef's description"],["open","My feedback missing"]];
+
+function $(s,r){return (r||document).querySelector(s)}
+function el(tag, cls, txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e}
+
+/* ---- saving: this browser first, the shared store when the page is published ---- */
+var LS="okoko-rd-review-v1", local={}, db=null, canWrite=true, dbState="wait", timers={}, busy={}, failed=false;
+try{ local=JSON.parse(localStorage.getItem(LS)||"{}")||{} }catch(e){ local={} }
+function ans(k){ return local[k]||(local[k]={}) }
+function has(k){ var a=local[k]; return !!(a&&((a.fb||"").trim()||a.status)) }
+function keep(){ try{ localStorage.setItem(LS, JSON.stringify(local)) }catch(e){} }
+function setField(k,f,v){ var a=ans(k); if((a[f]||"")===v) return; a[f]=v; a._dirty=true; a._t=Date.now(); keep(); schedule(k); paintSave() }
+function schedule(k){ clearTimeout(timers[k]); timers[k]=setTimeout(function(){push(k)},1200) }
+function push(k){
+  if(!db||!canWrite) return; var a=ans(k); if(!a._dirty) return;
+  if(busy[k]){ schedule(k); return }
+  busy[k]=true; var sent=a._t;
+  db.doc("feedback/"+k).set({fb:a.fb||"",status:a.status||"",t:sent})
+   .then(function(){ failed=false; if(a._t===sent){ a._dirty=false; keep() } })
+   .catch(function(){ failed=true })
+   .then(function(){ busy[k]=false; paintSave(); if(a._dirty) schedule(k) });
+}
+function dirtyCount(){ var n=0; for(var k in local) if(local[k]&&local[k]._dirty) n++; return n }
+function paintSave(){
+  var s=$("#save"), d=dirtyCount(); s.className="";
+  if(dbState==="wait"){ s.textContent = d ? "Kept in this browser. Connecting…" : ""; return }
+  if(dbState==="off"||!canWrite){ s.textContent="Your feedback is kept in this browser. When you finish, send it from the end of the list."; return }
+  if(failed){ s.className="err"; s.textContent="Could not save "+d+" dish"+(d===1?"":"es")+" yet. Kept in this browser, trying again."; return }
+  s.textContent = d ? "Saving…" : "All feedback saved.";
+}
+function startDb(){
+  var use = window.claude && window.claude.use;
+  if(!use){ dbState="off"; paintSave(); return }
+  var slow=setTimeout(function(){ if(dbState==="wait"){ dbState="off"; paintSave() } },15000);
+  window.claude.use("db").then(function(d){
+    clearTimeout(slow);
+    if(!d){ dbState="off"; paintSave(); return }
+    db=d; dbState="on"; paintSave();
+    try{ window.claude.use("user").then(function(u){ return u&&u.can?u.can("data.write"):null }).then(function(w){ if(w===false){ canWrite=false; paintSave() } }).catch(function(){}) }catch(e){}
+    db.collection("feedback").onSnapshot(function(snap){
+      snap.docs.forEach(function(doc){
+        var k=doc.id, d=doc.data()||{}, a=local[k];
+        if(a&&a._dirty) return;                      /* newer typing in this browser wins */
+        local[k]={fb:d.fb||"",status:d.status||"",_t:d.t||0};
+      });
+      keep(); fill();
+      for(var k in local) if(local[k]&&local[k]._dirty) schedule(k);
+    }, function(){ failed=true; paintSave() });
+  }).catch(function(){ clearTimeout(slow); dbState="off"; paintSave() });
+}
+
+/* ---- pages ---- */
+var cur=null, filter="all";
+try{ filter=sessionStorage.getItem("okoko-rd-review-filter")||"all" }catch(e){}
+function idx(k){ for(var i=0;i<DISHES.length;i++) if(DISHES[i].k===k) return i; return -1 }
+function shown(d){ return filter==="all" || (filter==="chef" && !!d.chef) || (filter==="open" && !has(d.k)) }
+function order(){ var o=[]; DISHES.forEach(function(d,i){ if(shown(d)) o.push(i) }); return o }
+function go(h){ try{ location.hash=h }catch(e){} route() }
+function route(){
+  var h=(location.hash||"").replace(/^#/,""); var i=h.indexOf("dish-")===0 ? idx(h.slice(5)) : -1;
+  if(i>=0) showDish(i); else showList();
+  window.scrollTo(0,0); paintSave();
+}
+function navButtons(list){ var n=$("#nav"); n.replaceChildren(); list.forEach(function(b){ var x=el("button","btn"+(b[2]?" main":""),b[0]); x.type="button"; if(b[1]) x.addEventListener("click",b[1]); else x.disabled=true; n.appendChild(x) }) }
+function sub(d){ return d.chef ? (d.dates ? "Tasted "+d.dates : (d.flags&&d.flags[0].indexOf("Plan")===0 ? "Planned, not cooked yet" : "Described by Chef")) : "No description yet" }
+
+function showList(){
+  cur=null; var v=$("#view"); v.replaceChildren();
+  var nChef=DISHES.filter(function(d){return d.chef}).length, nDone=DISHES.filter(function(d){return has(d.k)}).length;
+  v.appendChild(el("div","kicker","R&D · 26 Nov to 8 Dec 2026"));
+  v.appendChild(el("h1",null,"R&D Dishes"));
+  v.appendChild(el("p",null,DISHES.length+" dishes, in the order of the menu frame. "+nChef+" have Chef's description of how the dish is made, most with photos. Open a dish, read it, write your feedback and mark Keep, Change or Drop."));
+  v.appendChild(el("p","small","Your feedback: "+nDone+" of "+DISHES.length+" dishes."));
+  var pr=el("div","prog"), bar=el("i"); bar.style.width=Math.round(100*nDone/DISHES.length)+"%"; pr.appendChild(bar); v.appendChild(pr);
+  var fc=el("div","chips"); FILTERS.forEach(function(f){ var b=el("button",null,f[1]); b.type="button"; b.setAttribute("aria-pressed",String(filter===f[0]));
+    b.addEventListener("click",function(){ filter=f[0]; try{ sessionStorage.setItem("okoko-rd-review-filter",filter) }catch(e){} var y=window.scrollY; showList(); window.scrollTo(0,y) }); fc.appendChild(b) });
+  v.appendChild(fc);
+  SECTIONS.forEach(function(sec){
+    var rows=[]; DISHES.forEach(function(d,i){ if(d.s===sec[0]&&shown(d)) rows.push([d,i]) });
+    if(!rows.length) return;
+    v.appendChild(el("div","kicker sec",sec[0]));
+    if(sec[1]) v.appendChild(el("div","small",sec[1]));
+    rows.forEach(function(x){ var d=x[0];
+      var r=el("button","row"); r.type="button";
+      if(d.ph.length){ var im=el("img"); im.src="img/"+d.ph[0][0]+".jpg"; im.alt=""; im.loading="lazy"; r.appendChild(im) } else r.appendChild(el("span","ph"));
+      var t=el("span","t"); t.appendChild(el("b",null,d.n)); t.appendChild(el("span",null,sub(d))); r.appendChild(t);
+      var a=local[d.k]||{}; r.appendChild(el("span","st "+(a.status||""), a.status ? a.status : ((a.fb||"").trim() ? "noted" : "")));
+      r.addEventListener("click",function(){ go("dish-"+d.k) }); v.appendChild(r);
+    });
+  });
+  v.appendChild(el("div","kicker sec","When you finish"));
+  var canShare=!!navigator.share;
+  v.appendChild(el("div","small", canShare ? "Send your feedback as one message, for example by WhatsApp." : "Copy your feedback and paste it into a message."));
+  var acts=el("div","acts");
+  var cp=el("button","btn"+(canShare?"":" main"),"Copy all feedback"); cp.type="button";
+  var box=el("textarea"); box.readOnly=true; box.hidden=true; box.style.marginTop="10px"; box.style.minHeight="220px";
+  function manual(txt){ box.hidden=false; box.value=txt; box.focus(); box.select(); var ok=false; try{ ok=document.execCommand("copy") }catch(e){} cp.textContent = ok ? "Copied" : "Select the text below and copy it" }
+  function copyOut(){ var txt=exportText(); try{ navigator.clipboard.writeText(txt).then(function(){ cp.textContent="Copied" },function(){ manual(txt) }) }catch(e){ manual(txt) } }
+  cp.addEventListener("click",copyOut);
+  if(canShare){ var sh=el("button","btn main","Send feedback"); sh.type="button";
+    sh.addEventListener("click",function(){ try{ navigator.share({text:exportText()}).then(function(){ sh.textContent="Sent" }).catch(function(e){ if(!e||e.name!=="AbortError") copyOut() }) }catch(e){ copyOut() } });
+    acts.appendChild(sh) }
+  acts.appendChild(cp); v.appendChild(acts); v.appendChild(box);
+  var o=order();
+  navButtons([[o.length ? (nDone ? "Continue" : "Start") : "No dishes in this filter", o.length ? function(){ var first=o[0]; for(var j=0;j<o.length;j++) if(!has(DISHES[o[j]].k)){ first=o[j]; break } go("dish-"+DISHES[first].k) } : null, true]]);
+}
+function exportText(){
+  var out=["O KOKO R&D dishes, feedback",""];
+  DISHES.forEach(function(d){ var a=local[d.k]||{}; if(!has(d.k)) return;
+    out.push(d.n+(a.status?" ["+a.status.toUpperCase()+"]":"")); out.push("  "+((a.fb||"").trim()||"-")); out.push("") });
+  if(out.length===2) out.push("No feedback yet.");
+  return out.join("\n");
+}
+function showDish(i){
+  var d=DISHES[i]; cur=d.k; var v=$("#view"); v.replaceChildren();
+  if(!shown(d)){ filter="all"; try{ sessionStorage.setItem("okoko-rd-review-filter","all") }catch(e){} }
+  var o=order(), pos=o.indexOf(i);
+  v.appendChild(el("div","kicker",d.s+" · "+(pos+1)+" of "+o.length));
+  v.appendChild(el("h2",null,d.n));
+  if(d.frame){ var fr=el("p","frame"); fr.appendChild(el("b",null,"Menu frame: ")); fr.appendChild(document.createTextNode(d.frame)); v.appendChild(fr) }
+  var m=el("p");
+  if(d.dates) m.appendChild(el("span","tag","Tasted "+d.dates));
+  if(d.as) m.appendChild(el("span","tag","Cooked as: "+d.as));
+  (d.flags||[]).forEach(function(f){ m.appendChild(el("span","tag warn",f)) });
+  if(m.childNodes.length) v.appendChild(m);
+  if(d.ph.length){
+    var g=el("div","gal"+(d.ph.length===1?" one":""));
+    d.ph.forEach(function(p){ var f=el("figure"), im=el("img"); im.src="img/"+p[0]+".jpg"; im.alt=d.n+(p[1]?", "+p[1]:""); im.loading="lazy"; im.addEventListener("click",function(){ var z=$("#zoom"); $("img",z).src=im.src; z.classList.add("on") }); f.appendChild(im); if(p[1]) f.appendChild(el("figcaption",null,p[1])); g.appendChild(f) });
+    v.appendChild(g);
+  }
+  if(d.chef){
+    var c=el("div","card"); c.appendChild(el("span","kicker","How Chef makes it"));
+    d.chef.forEach(function(p){ var b=el("div","part"); b.appendChild(el("h3",null,p[0]));
+      if(p[1]==="s"){ var ol=el("ol"); p[2].forEach(function(t){ ol.appendChild(el("li",null,t)) }); b.appendChild(ol) }
+      else if(p[1]==="i"){ var w=el("div","ings"); p[2].forEach(function(t){ w.appendChild(el("span",null,t)) }); b.appendChild(w) }
+      else b.appendChild(el("p",null,p[2]));
+      c.appendChild(b) });
+    v.appendChild(c);
+    if(d.coco){ var cc=el("div","coco"); cc.appendChild(el("span","kicker","Coconut")); cc.appendChild(el("div",null,d.coco)); v.appendChild(cc) }
+  } else {
+    v.appendChild(el("div","none", d.dates ? "Tasted on "+d.dates+", but no description from Chef and no photo yet." : "No description from Chef yet. Not cooked in the tasting rounds."));
+  }
+  var a=ans(d.k), fb=el("div","fb");
+  var l=el("label",null,"Your feedback"); l.htmlFor="f-fb"; fb.appendChild(l);
+  fb.appendChild(el("p","small", d.chef ? "Taste, look, portion, coconut, price point. What should change?" : "Keep it on the menu? Any idea for it?"));
+  var t=el("textarea"); t.id="f-fb"; t.value=a.fb||"";
+  t.addEventListener("input",function(){ setField(d.k,"fb",t.value); grow(t) });
+  t.addEventListener("blur",function(){ if(ans(d.k)._dirty){ clearTimeout(timers[d.k]); push(d.k) } });
+  fb.appendChild(t);
+  var ch=el("div","chips verdict"); STATUS.forEach(function(s){ var b=el("button",null,s[1]); b.type="button"; b.dataset.s=s[0]; b.setAttribute("aria-pressed",String(a.status===s[0]));
+    b.addEventListener("click",function(){ var now=ans(d.k).status===s[0] ? "" : s[0]; setField(d.k,"status",now); ch.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",String(x.dataset.s===now)) }); clearTimeout(timers[d.k]); push(d.k) }); ch.appendChild(b) });
+  fb.appendChild(ch); v.appendChild(fb); grow(t);
+  navButtons([
+    ["Back", pos>0 ? function(){ go("dish-"+DISHES[o[pos-1]].k) } : null],
+    ["All", function(){ go("list") }],
+    [pos<o.length-1 ? "Next dish" : "Done", function(){ go(pos<o.length-1 ? "dish-"+DISHES[o[pos+1]].k : "list") }, true]
+  ]);
+}
+function grow(t){ t.style.height="auto"; t.style.height=Math.max(120,t.scrollHeight+2)+"px" }
+function fill(){
+  if(!cur){ var h=(location.hash||"").replace(/^#/,""); if(h===""||h==="list") showList(); return }
+  var a=ans(cur), t=$("#f-fb");
+  if(t && document.activeElement!==t && t.value!==(a.fb||"")){ t.value=a.fb||""; grow(t) }
+  document.querySelectorAll(".chips.verdict button").forEach(function(x){ x.setAttribute("aria-pressed",String(x.dataset.s===(a.status||""))) });
+  paintSave();
+}
+$("#zoom").addEventListener("click",function(){ this.classList.remove("on") });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") $("#zoom").classList.remove("on") });
+window.addEventListener("hashchange",route);
+route(); startDb();
+})();
+</script>
+</body>
+</html>
