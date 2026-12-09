@@ -66,7 +66,7 @@ textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
 .sec{margin:24px 0 6px}
 .row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--sand);border-radius:14px;padding:8px 14px 8px 8px;margin:8px 0;cursor:pointer}
 .row img,.row .ph{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:0 0 58px;background:var(--sand)}
-.row .t{flex:1;min-width:0}.row .t b{font-weight:500;display:block}.row .t span{font-size:14px;display:block}
+.row .t{flex:1;min-width:0}.row .t b{font-weight:500;display:block}.row .t span{font-size:15px;line-height:1.3;display:block;margin-top:1px}
 .row .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .st.keep{color:var(--olive)}.st.change{color:var(--amber)}.st.drop{color:var(--rust)}
 #zoom{position:fixed;inset:0;background:var(--ink);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
@@ -304,7 +304,7 @@ function route(){
   window.scrollTo(0,0); paintSave();
 }
 function navButtons(list){ var n=$("#nav"); n.replaceChildren(); list.forEach(function(b){ var x=el("button","btn"+(b[2]?" main":""),b[0]); x.type="button"; if(b[1]) x.addEventListener("click",b[1]); else x.disabled=true; n.appendChild(x) }) }
-function sub(d){ return d.chef ? (d.dates ? "Tasted "+d.dates : (d.flags&&d.flags[0].indexOf("Plan")===0 ? "Planned, not cooked yet" : "Described by Chef")) : "No recipe yet" }
+function sub(d){ return d.d || "No recipe yet" }
 
 function showList(){
   cur=null; var v=$("#view"); v.replaceChildren();
